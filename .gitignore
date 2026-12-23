@@ -1,0 +1,4 @@
+node_modules/
+
+# Logo comparison page, not part of the site
+logo-versions.html

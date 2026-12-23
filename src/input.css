@@ -1,0 +1,43 @@
+@import "tailwindcss";
+
+@font-face {
+  font-family: "Archivo";
+  src: url("./archivo.woff2") format("woff2"); /* resolves from assets/site.css */
+  font-weight: 100 900;
+  font-stretch: 62% 125%;
+  font-display: swap;
+}
+
+@theme {
+  --font-sans: "Archivo", Arial, sans-serif;
+  --color-crest: #ffec00;
+  --color-primer: #e4e7e7;
+  --color-steel: #4b5254;
+  --color-rule: #c5cacb;
+}
+
+@layer base {
+  html { scroll-behavior: smooth; scroll-padding-top: 5rem; }
+  :focus-visible { outline: 3px solid #000; outline-offset: 3px; }
+  .on-black :focus-visible { outline-color: var(--color-crest); }
+}
+
+/* Archivo's width axis: wide and heavy for headlines, echoing the Crest wordmark */
+@utility type-wide {
+  font-stretch: 115%;
+  font-weight: 800;
+  letter-spacing: -0.025em;
+}
+
+/* The seam sealer bead: laid once, on page load */
+@layer components {
+  .bead-run { animation: lay-bead 2.2s cubic-bezier(.45,.05,.35,1) both; }
+  .bead-tool { animation: move-tool 2.2s cubic-bezier(.45,.05,.35,1) both; }
+}
+@keyframes lay-bead { from { clip-path: inset(-4px 100% -4px 0); } to { clip-path: inset(-4px 0 -4px 0); } }
+@keyframes move-tool { from { transform: translateX(-100%); } to { transform: none; } }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .bead-run, .bead-tool { animation: none; }
+}

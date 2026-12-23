@@ -1,0 +1,12 @@
+{
+  "name": "crest-east-coast-home",
+  "private": true,
+  "scripts": {
+    "dev": "tailwindcss -i ./src/input.css -o ./assets/site.css --watch",
+    "build": "tailwindcss -i ./src/input.css -o ./assets/site.css --minify"
+  },
+  "devDependencies": {
+    "@tailwindcss/cli": "^4.3.5",
+    "tailwindcss": "^4.3.5"
+  }
+}
