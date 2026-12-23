@@ -31,14 +31,15 @@
   <main id="main">
     <section class="relative bg-crest">
       <div class="relative z-10 mx-auto max-w-7xl px-5 pt-12 pb-44 lg:px-8 lg:pt-16 lg:pb-24">
-        <h1 class="max-w-3xl text-[2.6rem] leading-[1.02] type-wide text-balance sm:text-6xl lg:text-7xl">Find the product. Call in the order.</h1>
-        <p class="mt-6 max-w-xl text-lg leading-relaxed">Sealants, adhesives, cleaners, tapes, hardware and specialty items for professional automotive technicians, marine and industrial customers.</p>
+        <h1 class="max-w-4xl text-[2.6rem] leading-[1.02] type-wide text-balance sm:text-5xl lg:text-[3.5rem] xl:text-[4.2rem]">Sealants, adhesives and body shop supplies.</h1>
+        <p class="mt-6 max-w-xl text-lg leading-relaxed">Plus cleaners, tapes, hardware and specialty items for professional automotive technicians, marine and industrial customers. Find what you need, then call or text your order.</p>
         <form id="finder" role="search" class="mt-8 max-w-xl">
-          <label for="q" class="block font-bold">What do you need?</label>
+          <label for="q" class="block font-bold">Find a product category</label>
           <div class="mt-2 flex has-[input:focus-visible]:outline-3 has-[input:focus-visible]:outline-offset-3 has-[input:focus-visible]:outline-black">
-            <input id="q" type="search" autocomplete="off" placeholder="e.g. gloves, sealer" class="h-14 min-w-0 flex-1 border-2 border-r-0 border-black bg-white px-4 text-lg outline-none placeholder:text-steel">
-            <button class="h-14 shrink-0 cursor-pointer bg-black px-6 font-bold text-white hover:bg-steel focus-visible:-outline-offset-6 focus-visible:outline-crest">Search<span class="max-sm:sr-only"> catalogs</span></button>
+            <input id="q" type="search" aria-describedby="q-help" autocomplete="off" placeholder="e.g. gloves, sealer" class="h-14 min-w-0 flex-1 border-2 border-r-0 border-black bg-white px-4 text-lg outline-none placeholder:text-steel">
+            <button class="h-14 shrink-0 cursor-pointer bg-black px-6 font-bold text-white hover:bg-steel focus-visible:-outline-offset-6 focus-visible:outline-crest">Search<span class="max-sm:sr-only"> categories</span></button>
           </div>
+          <p id="q-help" class="mt-3 text-sm">Searches catalog categories, not individual products or part numbers.</p>
         </form>
       </div>
       <!-- Sealer bead along the seam -->
@@ -67,12 +68,12 @@
 
     <section id="catalogs" class="mx-auto max-w-7xl px-5 pt-20 pb-20 lg:px-8 lg:pb-28">
       <h2 class="text-3xl type-wide sm:text-4xl">Browse our two catalogs</h2>
-      <p class="mt-4 max-w-xl text-lg text-pretty text-steel">Click a product type to see its pages, or download the full catalog. Then call or text us your order.</p>
+      <p class="mt-4 max-w-xl text-lg text-pretty text-steel">Click a category to see its pages, or download the full catalog. Then call or text us your order.</p>
       <div id="results" hidden class="mt-8 flex flex-wrap items-center gap-x-5 bg-primer px-5 py-2">
         <p id="count" role="status" class="font-semibold"></p>
         <button id="clear" type="button" class="min-h-11 font-semibold underline underline-offset-4">Clear search</button>
       </div>
-      <p id="empty" hidden class="max-w-xl py-10 text-lg">Try a broader word, or ask customer service at <a class="font-bold underline underline-offset-4" href="tel:+17324589000">732-458-9000</a>.</p>
+      <p id="empty" hidden class="max-w-xl py-10 text-lg">This searches categories, not individual products or part numbers. Try a broader word, or ask customer service at <a class="font-bold underline underline-offset-4" href="tel:+17324589000">732-458-9000</a>.</p>
       <div id="lists" class="mt-10 grid items-start gap-14 lg:grid-cols-2 lg:gap-12">
         <section data-catalog aria-labelledby="complete">
           <div class="p-6 bg-crest">
@@ -160,7 +161,7 @@
               </a>
             </li>
           </ul>
-          <p data-none hidden class="py-5 text-steel">Nothing in this catalog matches.</p>
+          <p data-none hidden class="py-5 text-steel">No category in this catalog matches.</p>
         </section>
         <section data-catalog aria-labelledby="service">
           <div class="p-6 on-black bg-black text-white">
@@ -248,7 +249,7 @@
               </a>
             </li>
           </ul>
-          <p data-none hidden class="py-5 text-steel">Nothing in this catalog matches.</p>
+          <p data-none hidden class="py-5 text-steel">No category in this catalog matches.</p>
         </section>
       </div>
     </section>
@@ -372,7 +373,10 @@
   <footer class="bg-primer">
     <div class="mx-auto flex max-w-7xl flex-col gap-4 px-5 py-8 sm:flex-row sm:justify-between lg:px-8">
       <address class="not-italic">Crest East Coast, Inc., 1109 Industrial Parkway, P.O. Box 550, Brick, NJ 08723</address>
-      <p>© 2026 Crest East Coast Inc.</p>
+      <div class="sm:text-right">
+        <p>© 2026 Crest East Coast Inc.</p>
+        <p class="mt-1 text-sm text-steel">Unofficial redesign concept by MossByte Agency</p>
+      </div>
     </div>
   </footer>
 
@@ -401,8 +405,8 @@
         cat.querySelector('[data-none]').hidden = !!cat.querySelector('[data-section]:not([hidden])');
       });
       $('count').textContent = !words.length ? '' : shown
-        ? `${shown} ${shown === 1 ? 'product type matches' : 'product types match'} “${q.value.trim()}”`
-        : `Nothing matches “${q.value.trim()}”`;
+        ? `${shown} ${shown === 1 ? 'category matches' : 'categories match'} “${q.value.trim()}”`
+        : `No category matches “${q.value.trim()}”`;
       $('results').hidden = !words.length;
       $('empty').hidden = shown > 0;
       $('lists').hidden = !shown;
